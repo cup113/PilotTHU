@@ -648,7 +648,9 @@ pub fn run() {
                     .min_inner_size(400.0, 520.0)
                     .visible(true)
                     .focused(true)
-                    .center();
+                    .center()
+                    // Tauri's drop handler swallows file drops before the page sees them; hand the webview its own.
+                    .disable_drag_drop_handler();
             }
 
             #[cfg(target_os = "macos")]
